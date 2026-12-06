@@ -3,6 +3,7 @@
 require_relative 'decision_client'
 require_relative 'triz_matrix'
 require_relative 'scorecard'
+require_relative 'latency_benchmark'
 
 class Game
   class RoundStopped < StandardError; end
@@ -150,6 +151,7 @@ class Game
     @output.puts "\n#{heading('Modelle Karar Uyum Puanı')}"
     @output.puts format('%.2f/30 | Toplam ceza %.2f | %s', card.score, card.penalty, card.title)
     @output.puts format('Decision API: toplam %.1f ms | ortalama %.1f ms', card.latency_ms, card.average_latency_ms)
+    @output.puts LatencyBenchmark.saved_summary
     @output.puts "TRIZ: #{solution.principle}", "Yeni risk: #{solution.risk}"
     @output.puts 'Bu puan, seçilen modelin kararlarıyla uyumu gösterir. Model yanılabilir.'
   end
