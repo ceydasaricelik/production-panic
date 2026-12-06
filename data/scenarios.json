@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Server on Fire",
+    "context": "E-ticaret uygulamasının yanıt süresi 3.200 ms. CPU %35, RAM %48 ve veri tabanı sorgularının %80’i tekrarlanıyor.",
+    "intent": "Uygulamanın yanıt süresini düşürmek."
+  },
+  {
+    "title": "Cloud Bill Nightmare",
+    "context": "Yoğun trafik bulut faturasını artırıyor. Bazı sunucular düşük kapasiteyle çalışıyor.",
+    "intent": "Kullanıcı performansını ciddi biçimde düşürmeden altyapı maliyetini azaltmak."
+  },
+  {
+    "title": "Security Lockdown",
+    "context": "Yetkisiz giriş denemeleri artıyor. Her işlemde ek doğrulama istemek kullanıcı deneyimini bozuyor.",
+    "intent": "Kullanıcıları gereksiz yere zorlamadan güvenliği artırmak."
+  },
+  {
+    "title": "AI Code Avalanche",
+    "context": "Yapay zekâ kod üretimini hızlandırdı. İnceleme kuyruğu ve teknik borç büyüyor.",
+    "intent": "Kod kalitesini ve teknik hâkimiyeti koruyarak yazılım geliştirmeyi hızlandırmak."
+  },
+  {
+    "title": "Midnight Outage",
+    "context": "Yoğun trafik altında servisler çöküyor. Ek kapasite sürekliliği artırabilir ama altyapı maliyetini yükseltiyor.",
+    "intent": "Sistemin güvenilirliğini ve erişilebilirliğini artırmak."
+  }
+]
