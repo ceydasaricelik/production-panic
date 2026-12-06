@@ -4,10 +4,17 @@
 *.key
 *.pfx
 *.p12
+*.token
+credentials
+credentials.*
 *credentials*.json
+secrets
+secrets.*
 *secrets*.json
 .netrc
 _authinfo
+/.aws/
+/.codex/
 .bundle/
 .vendor/
 .benchmark-*.json
