@@ -59,6 +59,21 @@ ruby -Itest -e "Dir.glob('test/**/*_test.rb').sort.each { |f| require_relative f
 
 Minitest Ruby 3.4 dağıtımında bulunmuyorsa `gem install minitest` çalıştır. Testler anahtar ve internet erişimi gerektirmez.
 
+## Optional Web Interface
+
+Web Edition, aynı senaryo verilerini, TRIZ matrisini, ücretsiz Decision API istemcisini ve puanlamayı kullanan yerel bir sunum arayüzüdür. Önce yukarıdaki gibi `OPENROUTER_API_KEY` değişkenini tanımla. Ruby 3.4 terminalinde şunları çalıştır.
+
+```sh
+gem install webrick --no-document
+ruby web.rb
+```
+
+Tarayıcıda [http://localhost:4567](http://localhost:4567) adresini aç. Sunucu yalnızca `127.0.0.1` üzerinde dinler. WEBrick, web arayüzünün tek ek bağımlılığıdır. Terminal sürümü için `ruby yenilik.rb` kullan.
+
+Windows’ta PATH farklı bir Ruby’ye işaret ediyorsa komutları Ruby 3.4 çalıştırılabilir dosyasıyla çalıştır. PowerShell’de `$ruby34` değişkenini kurduğun Ruby 3.4’ün `ruby.exe` yoluna ayarladıktan sonra `& $ruby34 -S gem install webrick --no-document` ve `& $ruby34 web.rb` komutlarını kullanabilirsin.
+
+Örnek turda **Server on Fire → Performans → Kaynak tüketimi → Sınırlı önbellek** seç. Model kararları tamamlanan turun karnesinde görünür. Karne üç aşamanın olasılıklarını, gerçek çağrı sürelerini ve tarihli benchmark kaydını gösterir. Sunucuyu durdurmak için terminalde Ctrl+C’ye bas.
+
 ## Oyun akışı ve mimari
 
 1. **Problem.** Model ve oyuncu, beş iyileştirme hedefi ile `other` arasından seçim yapar.

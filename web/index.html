@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b111a">
+  <title>Production Panic · Web Edition</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>PRODUCTION <strong>PANIC</strong></span>
+      </div>
+      <span class="session"><span></span> Yerel oturum</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="lobby" aria-labelledby="lobby-title">
+      <div class="hero">
+        <p class="eyebrow">ENGINEER <span>vs</span> SYSTEM 1</p>
+        <h1 id="lobby-title">Production <em>Panic</em></h1>
+        <p class="motto">Every solution creates a new problem.</p>
+      </div>
+      <div class="lobby-grid">
+        <section aria-labelledby="scenario-title">
+          <h2 id="scenario-title">Senaryo seç</h2>
+          <div id="scenarios" class="scenario-grid"></div>
+        </section>
+        <form id="intent-form" class="panel custom">
+          <h2>Kendi problemin</h2>
+          <label for="intent">Neyi iyileştirmek istiyorsun?</label>
+          <textarea id="intent" maxlength="1000" rows="4" required placeholder="Örn. Yanıt süresini düşürürken bellek kullanımını sınırlamak istiyorum."></textarea>
+          <button class="primary" type="submit">Turu başlat <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section id="incident" hidden aria-labelledby="incident-title">
+      <nav aria-label="Tur ilerlemesi">
+        <ol id="steps" class="steps">
+          <li>Problem</li><li>Çelişki</li><li>TRIZ çözümü</li><li>Karne</li>
+        </ol>
+      </nav>
+      <div id="incident-details" class="incident-grid">
+        <aside class="panel context">
+          <h2 id="incident-title"></h2>
+          <p id="incident-context"></p>
+          <dl id="metrics" class="metrics" hidden></dl>
+          <div class="intent-box"><h3>Niyet</h3><p id="incident-intent"></p></div>
+        </aside>
+        <section id="decision" class="panel decision" aria-labelledby="stage-title">
+          <p id="stage-label" class="eyebrow"></p>
+          <h2 id="stage-title" tabindex="-1"></h2>
+          <div id="options" class="options"></div>
+        </section>
+      </div>
+
+      <section id="report" hidden aria-labelledby="report-title">
+        <div class="report-heading">
+          <div><p id="report-incident" class="eyebrow"></p><h2 id="report-title" tabindex="-1">Modelle Karar Uyum Puanı</h2></div>
+          <button class="primary restart" type="button">Yeni tur <span aria-hidden="true">→</span></button>
+        </div>
+        <div id="report-summary" class="report-summary"></div>
+        <p id="report-model" class="model"></p>
+        <div id="stage-results" class="stage-results"></div>
+        <div class="report-footer">
+          <section class="panel comparison"><h3>Gecikme karşılaştırması</h3><p id="benchmark"></p></section>
+          <section class="panel risk"><h3>Yeni risk</h3><p id="risk"></p><p id="principle"></p></section>
+        </div>
+        <p class="disclaimer">Bu puan, seçilen modelin kararlarıyla uyumu gösterir. Model yanılabilir.</p>
+      </section>
+    </section>
+
+    <section id="stopped" class="panel stopped" hidden aria-labelledby="stopped-title">
+      <h2 id="stopped-title" tabindex="-1">Tur puansız kapandı</h2>
+      <p id="stop-reason"></p>
+      <button class="primary restart" type="button">Senaryolara dön <span aria-hidden="true">→</span></button>
+    </section>
+    <p id="activity" class="activity" role="status" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>
