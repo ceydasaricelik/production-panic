@@ -46,11 +46,30 @@ class LatencyBenchmarkTest < Minitest::Test
   def test_invalid_and_missing_records_show_setup
     Dir.mktmpdir do |directory|
       path = File.join(directory, 'benchmark_results.json')
-      assert_includes LatencyBenchmark.saved_summary(path), 'ruby benchmark.rb'
+      missing_history = File.join(directory, 'missing.json')
+      assert_includes LatencyBenchmark.saved_summary(path, historical_path: missing_history), 'ruby benchmark.rb'
       ['{broken', 'null', '{"measured_at":"2026-12-06T00:00:00Z","decision":[null]}'].each do |content|
         File.write(path, content)
-        assert_includes LatencyBenchmark.saved_summary(path), 'ruby benchmark.rb'
+        assert_includes LatencyBenchmark.saved_summary(path, historical_path: missing_history), 'ruby benchmark.rb'
       end
+    end
+  end
+
+  def test_bundled_history_is_dated_and_used_when_local_results_are_unavailable
+    Dir.mktmpdir do |directory|
+      path = File.join(directory, 'benchmark_results.json')
+      missing_local = LatencyBenchmark.saved_summary(path)
+      assert_match(/\AGeçmiş ölçüm \| Benchmark 2026-12-06T17:35:21Z/, missing_local)
+      assert_includes missing_local, '1857.8 ms (n=3)'
+      assert_includes missing_local, '1697.2 ms (n=3)'
+
+      File.write(path, '{invalid')
+      assert_equal missing_local, LatencyBenchmark.saved_summary(path)
+
+      api, = fake_api
+      LatencyBenchmark.new(api: api, path: path).run(samples: 1)
+      refute_includes LatencyBenchmark.saved_summary(path), 'Geçmiş ölçüm'
+      assert_includes LatencyBenchmark.saved_summary(path), 'n=1'
     end
   end
 

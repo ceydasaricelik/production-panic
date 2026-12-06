@@ -9,6 +9,7 @@ class LatencyBenchmark
   CHAT_MODEL = 'baidu/ernie-5.5-flash-preview:free'
   CHAT_PATH = '/api/v1/chat/completions'
   OUTPUT_PATH = File.expand_path('../benchmark_results.json', __dir__)
+  HISTORICAL_PATH = File.expand_path('../data/benchmark_history.json', __dir__)
   SCENARIOS_PATH = File.expand_path('../data/scenarios.json', __dir__)
   SAMPLE_COUNT = 3
 
@@ -48,11 +49,22 @@ class LatencyBenchmark
     record
   end
 
-  def self.saved_summary(path = OUTPUT_PATH)
-    summary(JSON.parse(File.read(path, encoding: 'UTF-8')))
-  rescue SystemCallError, JSON::ParserError, ArgumentError, KeyError, TypeError
+  def self.saved_summary(path = OUTPUT_PATH, historical_path: HISTORICAL_PATH)
+    local = read_summary(path)
+    return local if local
+
+    historical = read_summary(historical_path)
+    return "Geçmiş ölçüm | #{historical}" if historical
+
     'Kayıtlı benchmark yok. Ölçmek için ruby benchmark.rb çalıştır.'
   end
+
+  def self.read_summary(path)
+    summary(JSON.parse(File.read(path, encoding: 'UTF-8')))
+  rescue SystemCallError, JSON::ParserError, ArgumentError, KeyError, TypeError
+    nil
+  end
+  private_class_method :read_summary
 
   def self.summary(record)
     raise ArgumentError, 'Geçersiz benchmark kaydı.' unless record.is_a?(Hash)

@@ -41,6 +41,16 @@ unset OPENROUTER_API_KEY
 
 Anahtarı `.env`, kaynak kod, komut geçmişi veya Git’e yazma. Ruby istemcisi anahtarı `ENV.fetch` ile okur ve API hata gövdelerini terminale basmaz. Her menüde `0` ile çıkabilirsin. Renkleri kapatmak için `NO_COLOR` tanımla.
 
+### VS Code’da örnek tur
+
+Proje klasörünü VS Code’da aç ve **Terminal → New Terminal** komutuyla bir terminal başlat. Ruby 3.4’ü `ruby -v` ile doğruladıktan ve anahtarı tanımladıktan sonra `ruby yenilik.rb` çalıştır. Her seçimden sonra Enter’a bas.
+
+1. `1` — Server on Fire
+2. `1` — Performans
+3. `1` — Kaynak tüketimi
+4. `1` — Sınırlı önbellek
+5. Karneyi gördükten sonra `0` — Çıkış. Tekrar oynamak için menüden yeni bir senaryo seçebilirsin.
+
 ### Ağsız testler
 
 ```sh
@@ -83,7 +93,7 @@ ruby benchmark.rb --smoke
 
 Benchmark, Server on Fire senaryosunun aynı niyet, bağlam ve adaylarıyla `antdigital/lingdt-decision-fast-1.0:free` ile `baidu/ernie-5.5-flash-preview:free` modellerini sırayla çağırır. Varsayılan komut model başına üç, `--smoke` bir istek gönderir. Decision sonucu bir olasılık dağılımıdır. Generative LLM’den seçenek kimliği ve tek cümle gerekçe istenir. [ERNIE 5.5 Flash Preview model sayfası](https://openrouter.ai/baidu/ernie-5.5-flash-preview:free)
 
-Monotonik saatle ağ, sağlayıcı ve yanıt doğrulaması dahil uçtan uca süre ölçülür. Başarılı karşılaştırma tarih, gerçek model kimlikleri, örnek sayısı ve tekil süreleri yerel `benchmark_results.json` dosyasına yazar. Karne ortalamaları bu kayıttan gösterir. Karşılaştırma ağ koşullarına, sağlayıcı yüküne, küçük örnekleme ve farklı çıktı biçimlerine duyarlıdır.
+Monotonik saatle ağ, sağlayıcı ve yanıt doğrulaması dahil uçtan uca süre ölçülür. Başarılı karşılaştırma tarih, gerçek model kimlikleri ve tekil süreleri Git dışında tutulan `benchmark_results.json` dosyasına yazar. Karne varsa geçerli yerel kaydı kullanır. Yeni klonda veya yerel kayıt okunamadığında, depodaki [6 Aralık 2026 ölçümünü](data/benchmark_history.json) **Geçmiş ölçüm** etiketiyle ve UTC tarihiyle gösterir. Geçmiş özeti görüntülemek ek API çağrısı yapmaz. Karşılaştırma ağ koşullarına, sağlayıcı yüküne, küçük örnekleme ve farklı çıktı biçimlerine duyarlıdır.
 
 **Canlı Decision doğrulaması.** 6 Aralık 2026’da Ruby 3.4.13 ile yapılan tek problem isteği, `antdigital/lingdt-decision-fast-1.0-20261126` modelinden **2.634,0 ms** içinde geçerli bir dağılım aldı. Model performans adayına %99,70 verdi.
 
@@ -106,11 +116,11 @@ Workday, ABD’deki şirketleri gelire göre sıralayan 2026 Fortune 500 listesi
 
 ### Jev entegrasyonu
 
-Workday, dinamik arayüzün TypeSafe Jev tarafından desteklendiğini açıklıyor. İzin isteği bir tarih seçici açabiliyor. Bordro sorusu bir kartla karşılanabiliyor. The New Stack, Workday’in basın gösteriminde Jev’in önceden tasarlanmış bileşenler arasından seçim yaptığını aktarıyor. [Workday duyurusu](https://en-gb.newsroom.workday.com/2026-10-13-Sana-Is-the-New-Workday-Home-A-Dynamic-Agentic-Experience-Built-to-Finish-the-Work%2C-Not-Just-Answer-Questions), [The New Stack teknik haberi](https://thenewstack.io/workday-is-using-typesafes-jev-to-build-user-interfaces-on-the-fly/)
+Workday, dinamik arayüzün TypeSafe Jev tarafından desteklendiğini açıklıyor. İzin isteği bir tarih seçici açabiliyor. Bordro sorusu bir kartla karşılanabiliyor. The New Stack, Workday’in basın gösteriminde Jev’in önceden tasarlanmış bileşenler arasından seçim yaptığını aktarıyor. [Workday duyurusu](https://en-gb.newsroom.workday.com/2026-10-13-Sana-Is-the-New-Workday-Home-A-Dynamic-Agentic-Experience-Built-to-Finish-the-Work%2C-Not-Just-Answer-Questions), [The New Stack teknik haberi](https://thenewstack.io/workday-is-using-typesafes-jev-to-build-user-interfaces-on-the-fly/?p=22840225)
 
 ### Neden System 1?
 
-Ekrandaki bileşeni seçmek, izin verilen adaylardan birini belirleme görevidir. OpenRouter’ın Jev açıklamasında bu işlem, uygulamanın tanıdığı anahtarlarla ve aday olasılıklarıyla temsil edilir. Bu yaklaşım, serbest metin üretimi ve sonradan ayrıştırma ihtiyacını azaltır. Düşük gecikme ve yapılandırılmış çıktı bu görev için teknik avantaj sağlayabilir. Workday duyurusu bu karar için karşılaştırmalı bir süre ölçümü yayımlamıyor. [OpenRouter Jev teknik açıklaması](https://openrouter.ai/blog/insights/what-is-jev/)
+Ekrandaki bileşeni seçmek, izin verilen adaylardan birini belirleme görevidir. Workday’in yapay zekâ yöneticisi Joel Hellermark, arayüzü baştan üreten yaklaşımın yavaş kaldığını ve ekibin tasarım sistemindeki parçaları Jev’e sunduğunu açıkladı. OpenRouter’ın Jev açıklamasında bu tür seçimler, uygulamanın tanıdığı anahtarlarla ve aday olasılıklarıyla temsil edilir. Yapılandırılmış çıktı, serbest metni ayrıştırma ihtiyacını azaltır. Workday duyurusu bu karar için karşılaştırmalı bir süre ölçümü yayımlamıyor. [The New Stack teknik haberi](https://thenewstack.io/workday-is-using-typesafes-jev-to-build-user-interfaces-on-the-fly/?p=22840225), [OpenRouter Jev teknik açıklaması](https://openrouter.ai/blog/insights/what-is-jev/)
 
 ### Mühendislik trade-off değerlendirmesi
 
@@ -120,7 +130,7 @@ Dinamik arayüz gezinmeyi kısaltabilir. Kullanıcının aynı niyette farklı e
 
 - [Fortune, 2026 Fortune 500 sıralaması](https://fortune.com/ranking/fortune500/)
 - [Workday, Sana ve Workday Home duyurusu, 13 Ekim 2026](https://en-gb.newsroom.workday.com/2026-10-13-Sana-Is-the-New-Workday-Home-A-Dynamic-Agentic-Experience-Built-to-Finish-the-Work%2C-Not-Just-Answer-Questions)
-- [The New Stack, Workday ve TypeSafe Jev uygulaması, 13 Ekim 2026](https://thenewstack.io/workday-is-using-typesafes-jev-to-build-user-interfaces-on-the-fly/)
+- [The New Stack, Workday ve TypeSafe Jev uygulaması, 13 Ekim 2026](https://thenewstack.io/workday-is-using-typesafes-jev-to-build-user-interfaces-on-the-fly/?p=22840225)
 - [OpenRouter, TypeSafe Jev karar modeli ve Choice olasılıkları](https://openrouter.ai/blog/insights/what-is-jev/)
 
 ## Örnek terminal çıktısı
@@ -143,11 +153,23 @@ Senaryonu seç
 Seçim: Oyun kapandı.
 ```
 
-Server on Fire senaryosunda Ruby 3.4.13 ile oynanan bir canlı turun karne kesiti.
+Server on Fire senaryosunda Ruby 3.4.13 ile oynanan gerçek turun tam karnesi.
 
 ```text
 INCIDENT REPORT
 Model: antdigital/lingdt-decision-fast-1.0-20261126
+
+01 / Problem
+Sen: Performans (%99.70)
+Model 1: Performans (%99.70)
+Model 2: Geliştirme hızı (%0.29)
+Ceza 0.00 | Puan 10.00/10 | API 1311.8 ms
+
+02 / Çelişki
+Sen: Kaynak tüketimi (%89.14)
+Model 1: Kaynak tüketimi (%89.14)
+Model 2: Kullanılabilirlik (%7.09)
+Ceza 0.00 | Puan 10.00/10 | API 1842.7 ms
 
 03 / TRIZ çözümü
 Sen: Sınırlı önbellek (%16.96)
@@ -159,6 +181,9 @@ Modelle Karar Uyum Puanı
 24.88/30 | Toplam ceza 5.12 | Senior SRE
 Decision API: toplam 4850.7 ms | ortalama 1616.9 ms
 Benchmark 2026-12-06T17:35:21Z | Decision antdigital/lingdt-decision-fast-1.0-20261126: ort. 1857.8 ms (n=3) | Generative LLM baidu/ernie-5.5-flash-preview:free: ort. 1697.2 ms (n=3)
+TRIZ: 10 — Preliminary Action
+Yeni risk: Eski veri veya yanlış geçersizleştirme.
+Bu puan, seçilen modelin kararlarıyla uyumu gösterir. Model yanılabilir.
 ```
 
 Serbest niyetle yapılan ayrı bir canlı denemede model `other` seçti. Oyun turu puansız kapatıp senaryo menüsüne döndü.

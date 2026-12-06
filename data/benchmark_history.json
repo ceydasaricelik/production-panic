@@ -1,0 +1,32 @@
+{
+  "measured_at": "2026-12-06T17:35:21Z",
+  "scenario": "Server on Fire",
+  "decision": [
+    {
+      "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+      "ms": 1066.0302001051605
+    },
+    {
+      "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+      "ms": 1706.777899991721
+    },
+    {
+      "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+      "ms": 2800.6213000044227
+    }
+  ],
+  "chat": [
+    {
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 1668.6455002054572
+    },
+    {
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 1548.8228998146951
+    },
+    {
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "ms": 1874.080500099808
+    }
+  ]
+}
