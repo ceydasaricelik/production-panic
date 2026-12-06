@@ -81,11 +81,18 @@ ruby benchmark.rb
 ruby benchmark.rb --smoke
 ```
 
-Benchmark, Server on Fire senaryosunun aynı niyet, bağlam ve adaylarıyla `antdigital/lingdt-decision-fast-1.0:free` ile `google/gemma-4-26b-a4b-it:free` modellerini sırayla çağırır. Varsayılan komut model başına üç, `--smoke` bir istek gönderir. Decision sonucu bir olasılık dağılımıdır. Generative LLM, seçenek kimliğini ve tek cümle gerekçe üretir. [Gemma 4 26B A4B model sayfası](https://openrouter.ai/google/gemma-4-26b-a4b-it:free)
+Benchmark, Server on Fire senaryosunun aynı niyet, bağlam ve adaylarıyla `antdigital/lingdt-decision-fast-1.0:free` ile `baidu/ernie-5.5-flash-preview:free` modellerini sırayla çağırır. Varsayılan komut model başına üç, `--smoke` bir istek gönderir. Decision sonucu bir olasılık dağılımıdır. Generative LLM’den seçenek kimliği ve tek cümle gerekçe istenir. [ERNIE 5.5 Flash Preview model sayfası](https://openrouter.ai/baidu/ernie-5.5-flash-preview:free)
 
 Monotonik saatle ağ, sağlayıcı ve yanıt doğrulaması dahil uçtan uca süre ölçülür. Başarılı karşılaştırma tarih, gerçek model kimlikleri, örnek sayısı ve tekil süreleri yerel `benchmark_results.json` dosyasına yazar. Karne ortalamaları bu kayıttan gösterir. Karşılaştırma ağ koşullarına, sağlayıcı yüküne, küçük örnekleme ve farklı çıktı biçimlerine duyarlıdır.
 
-**Teslimdeki ölçüm durumu.** Ruby 3.4 ile Decision endpoint’ine yapılan anahtarsız istek HTTP 401 döndürdü. OpenRouter anahtarı tanımlı olmadığından kimlik doğrulamalı oyun ve benchmark ölçümleri henüz alınamadı.
+**Canlı Decision doğrulaması.** 6 Aralık 2026’da Ruby 3.4.13 ile yapılan tek problem isteği, `antdigital/lingdt-decision-fast-1.0-20261126` modelinden **2.634,0 ms** içinde geçerli bir dağılım aldı. Model performans adayına %99,70 verdi.
+
+**Canlı benchmark, 6 Aralık 2026 saat 20.35 (TSİ).** Her model için üç HTTP 200 yanıtı alındı.
+
+- **LingDT Decision** (`antdigital/lingdt-decision-fast-1.0-20261126`). 1.066,0 ms, 1.706,8 ms ve 2.800,6 ms. Ortalama **1.857,8 ms**.
+- **ERNIE Flash** (`baidu/ernie-5.5-flash-preview:free`). 1.668,6 ms, 1.548,8 ms ve 1.874,1 ms. Ortalama **1.697,2 ms**.
+
+Bu koşuda Decision API ortalaması 160,6 ms daha yüksekti. Sonuç, bu görev ve bağlantı koşullarındaki üçer uçtan uca isteği kapsar.
 
 ## Fortune 500 araştırması
 
@@ -135,3 +142,23 @@ Senaryonu seç
 [0] Çıkış
 Seçim: Oyun kapandı.
 ```
+
+Server on Fire senaryosunda Ruby 3.4.13 ile oynanan bir canlı turun karne kesiti.
+
+```text
+INCIDENT REPORT
+Model: antdigital/lingdt-decision-fast-1.0-20261126
+
+03 / TRIZ çözümü
+Sen: Sınırlı önbellek (%16.96)
+Model 1: Lazy loading (%68.20)
+Model 2: Sınırlı önbellek (%16.96)
+Ceza 5.12 | Puan 4.88/10 | API 1696.2 ms
+
+Modelle Karar Uyum Puanı
+24.88/30 | Toplam ceza 5.12 | Senior SRE
+Decision API: toplam 4850.7 ms | ortalama 1616.9 ms
+Benchmark 2026-12-06T17:35:21Z | Decision antdigital/lingdt-decision-fast-1.0-20261126: ort. 1857.8 ms (n=3) | Generative LLM baidu/ernie-5.5-flash-preview:free: ort. 1697.2 ms (n=3)
+```
+
+Serbest niyetle yapılan ayrı bir canlı denemede model `other` seçti. Oyun turu puansız kapatıp senaryo menüsüne döndü.

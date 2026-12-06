@@ -37,7 +37,7 @@ class OpenRouter
     unless response.code == '200'
       message = case response.code
                 when '401', '403' then 'OpenRouter erişimi reddetti. API anahtarını ve izinlerini kontrol et.'
-                when '429' then 'Ücretsiz OpenRouter kotası doldu. Daha sonra yeniden dene.'
+                when '429' then 'OpenRouter veya sağlayıcı ücretsiz istek sınırına ulaştı. Daha sonra yeniden dene.'
                 when /\A5\d\d\z/ then 'OpenRouter veya sağlayıcı geçici olarak yanıt veremiyor.'
                 else 'OpenRouter isteği reddetti (HTTP %s).' % Integer(response.code)
                 end
