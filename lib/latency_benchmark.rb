@@ -6,7 +6,7 @@ require_relative 'decision_client'
 require_relative 'triz_matrix'
 
 class LatencyBenchmark
-  CHAT_MODEL = 'inclusionai/ling-3.2-flash:free'
+  CHAT_MODEL = 'google/gemma-4-26b-a4b-it:free'
   CHAT_PATH = '/api/v1/chat/completions'
   OUTPUT_PATH = File.expand_path('../benchmark_results.json', __dir__)
   SCENARIOS_PATH = File.expand_path('../data/scenarios.json', __dir__)

@@ -61,7 +61,7 @@ class Game
     loop do
       @output.print 'Niyetin (çıkış için 0): '
       intent = read_line
-      return intent if !intent.empty? && intent.valid_encoding?
+      return intent unless intent.empty?
 
       @output.puts 'Geçerli, boş olmayan bir niyet gir.'
     end
@@ -126,9 +126,12 @@ class Game
   end
 
   def read_line
-    line = @input.gets&.strip
-    throw :quit if line.nil? || line == '0'
+    raw_line = @input.gets
+    throw :quit if raw_line.nil?
+    return '' unless raw_line.valid_encoding?
 
+    line = raw_line.strip
+    throw :quit if line == '0'
     line
   end
 

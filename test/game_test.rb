@@ -67,8 +67,8 @@ class GameTest < Minitest::Test
   end
 
   def test_invalid_input_reuses_same_request_and_free_intent_accepts_utf8
-    output, client = run_game(['6', '    ', 'Çok yavaş.', 'x', '9', '1', '1', '1', '0'])
-    assert_includes output, 'boş olmayan'
+    output, client = run_game(['6', '    ', "\xFF", 'Çok yavaş.', 'x', '9', '1', '1', '1', '0'])
+    assert_equal 2, output.scan('boş olmayan').size
     assert_equal 2, output.scan('arasında bir seçim').size
     assert_equal 3, client.calls.size
     assert_equal 'Çok yavaş.', client.calls.first.first.fetch(:intent)

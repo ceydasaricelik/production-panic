@@ -26,6 +26,10 @@ class LatencyBenchmarkTest < Minitest::Test
       assert_equal 3, record.fetch('chat').size
       assert_equal 3, record.fetch('decision').size
       assert_includes LatencyBenchmark.saved_summary(path), 'n=3'
+
+      refreshed = LatencyBenchmark.new(api: api, path: path).run(samples: 1)
+      assert_equal refreshed, JSON.parse(File.read(path))
+      assert_includes LatencyBenchmark.saved_summary(path), 'n=1'
     end
   end
 
