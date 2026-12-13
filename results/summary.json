@@ -1,0 +1,1106 @@
+{
+  "measured_at": "2026-12-13T13:38:25Z",
+  "source": "synthetic_players_live_decision",
+  "requested_model": "antdigital/lingdt-decision-fast-1.0:free",
+  "summary": {
+    "medium": {
+      "runs": 5,
+      "incomplete_runs": 0,
+      "attempted": 25,
+      "suitable": 12,
+      "challenge_pct": 48.0,
+      "planned_challenge_pct": 40.0,
+      "dropout_pct": 20.0,
+      "completion_pct": 60.0,
+      "dropout": 1,
+      "completed": 3,
+      "failed": 1,
+      "success_pct": 76.0,
+      "average_level": 3.0,
+      "average_response_seconds": 5.6541999999999994,
+      "changes": 0,
+      "decision_calls": 0,
+      "valid_decisions": 0,
+      "decision_ms": null,
+      "uncertain": 0
+    },
+    "high": {
+      "runs": 5,
+      "incomplete_runs": 0,
+      "attempted": 21,
+      "suitable": 12,
+      "challenge_pct": 57.14285714285714,
+      "planned_challenge_pct": 40.0,
+      "dropout_pct": 0.0,
+      "completion_pct": 20.0,
+      "dropout": 0,
+      "completed": 1,
+      "failed": 4,
+      "success_pct": 42.857142857142854,
+      "average_level": 5.0,
+      "average_response_seconds": 7.081380952380952,
+      "changes": 0,
+      "decision_calls": 0,
+      "valid_decisions": 0,
+      "decision_ms": null,
+      "uncertain": 0
+    },
+    "adaptive": {
+      "runs": 5,
+      "incomplete_runs": 0,
+      "attempted": 25,
+      "suitable": 13,
+      "challenge_pct": 52.0,
+      "planned_challenge_pct": 43.333333333333336,
+      "dropout_pct": 20.0,
+      "completion_pct": 60.0,
+      "dropout": 1,
+      "completed": 3,
+      "failed": 1,
+      "success_pct": 76.0,
+      "average_level": 2.96,
+      "average_response_seconds": 5.60452,
+      "changes": 1,
+      "decision_calls": 8,
+      "valid_decisions": 8,
+      "decision_ms": 1891.997637500026,
+      "uncertain": 1
+    }
+  },
+  "runs": [
+    {
+      "status": "failed",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 9.223,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 7.82,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 8.031,
+          "target": 10
+        }
+      ],
+      "decisions": [],
+      "lives": 0,
+      "xp": 0,
+      "total": 6,
+      "average_seconds": 8.358,
+      "condition": "medium",
+      "profile": "Başlangıç A",
+      "seed": 211,
+      "skill": 1,
+      "valid": true,
+      "suitable": 0
+    },
+    {
+      "status": "failed",
+      "initial_level": 5,
+      "level": 5,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 11.707,
+          "target": 6
+        },
+        {
+          "number": 2,
+          "level": 5,
+          "kind": "code",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 10.304,
+          "target": 6
+        },
+        {
+          "number": 3,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 10.515,
+          "target": 6
+        }
+      ],
+      "decisions": [],
+      "lives": 0,
+      "xp": 0,
+      "total": 6,
+      "average_seconds": 10.842,
+      "condition": "high",
+      "profile": "Başlangıç A",
+      "seed": 211,
+      "skill": 1,
+      "valid": true,
+      "suitable": 0
+    },
+    {
+      "status": "failed",
+      "initial_level": 3,
+      "level": 2,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 9.223,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 7.82,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 2,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 6.789,
+          "target": 12
+        }
+      ],
+      "decisions": [
+        {
+          "status": "applied",
+          "before": 3,
+          "after": 2,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "overwhelmed",
+          "probabilities": {
+            "bored": 0.0019,
+            "flow": 0.0012,
+            "overwhelmed": 0.927,
+            "other": 0.0699
+          },
+          "latency_ms": 3346.36390000378,
+          "task": 2
+        }
+      ],
+      "lives": 0,
+      "xp": 0,
+      "total": 6,
+      "average_seconds": 7.944,
+      "condition": "adaptive",
+      "profile": "Başlangıç A",
+      "seed": 211,
+      "skill": 1,
+      "valid": true,
+      "suitable": 1
+    },
+    {
+      "status": "completed",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.357,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 8.132,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 5.294,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.905,
+          "target": 10
+        },
+        {
+          "number": 5,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 6.991,
+          "target": 10
+        },
+        {
+          "number": 6,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 8.442,
+          "target": 10
+        }
+      ],
+      "decisions": [],
+      "lives": 1,
+      "xp": 400,
+      "total": 6,
+      "average_seconds": 7.020166666666667,
+      "condition": "medium",
+      "profile": "Başlangıç B",
+      "seed": 307,
+      "skill": 2,
+      "valid": true,
+      "suitable": 6
+    },
+    {
+      "status": "failed",
+      "initial_level": 5,
+      "level": 5,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 8.565,
+          "target": 6
+        },
+        {
+          "number": 2,
+          "level": 5,
+          "kind": "code",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 10.34,
+          "target": 6
+        },
+        {
+          "number": 3,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 7.502,
+          "target": 6
+        }
+      ],
+      "decisions": [],
+      "lives": 0,
+      "xp": 0,
+      "total": 6,
+      "average_seconds": 8.802333333333333,
+      "condition": "high",
+      "profile": "Başlangıç B",
+      "seed": 307,
+      "skill": 2,
+      "valid": true,
+      "suitable": 0
+    },
+    {
+      "status": "completed",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.357,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 8.132,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 5.294,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.905,
+          "target": 10
+        },
+        {
+          "number": 5,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 6.991,
+          "target": 10
+        },
+        {
+          "number": 6,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 8.442,
+          "target": 10
+        }
+      ],
+      "decisions": [
+        {
+          "status": "applied",
+          "before": 3,
+          "after": 3,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "flow",
+          "probabilities": {
+            "bored": 0.0314,
+            "flow": 0.9669,
+            "overwhelmed": 0.0001,
+            "other": 0.0016
+          },
+          "latency_ms": 1612.420999997994,
+          "task": 2
+        },
+        {
+          "status": "other",
+          "before": 3,
+          "after": 3,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "other",
+          "probabilities": {
+            "bored": 0.0614,
+            "flow": 0.2983,
+            "overwhelmed": 0.0227,
+            "other": 0.6176
+          },
+          "latency_ms": 1717.1906000003219,
+          "task": 4
+        }
+      ],
+      "lives": 1,
+      "xp": 400,
+      "total": 6,
+      "average_seconds": 7.020166666666667,
+      "condition": "adaptive",
+      "profile": "Başlangıç B",
+      "seed": 307,
+      "skill": 2,
+      "valid": true,
+      "suitable": 6
+    },
+    {
+      "status": "completed",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.601,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.572,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.758,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 7.316,
+          "target": 10
+        },
+        {
+          "number": 5,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.088,
+          "target": 10
+        },
+        {
+          "number": 6,
+          "level": 3,
+          "kind": "code",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 6.691,
+          "target": 10
+        }
+      ],
+      "decisions": [],
+      "lives": 2,
+      "xp": 500,
+      "total": 6,
+      "average_seconds": 6.337666666666666,
+      "condition": "medium",
+      "profile": "Orta",
+      "seed": 419,
+      "skill": 3,
+      "valid": true,
+      "suitable": 6
+    },
+    {
+      "status": "failed",
+      "initial_level": 5,
+      "level": 5,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 8.901,
+          "target": 6
+        },
+        {
+          "number": 2,
+          "level": 5,
+          "kind": "code",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 7.872,
+          "target": 6
+        },
+        {
+          "number": 3,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 9.058,
+          "target": 6
+        }
+      ],
+      "decisions": [],
+      "lives": 0,
+      "xp": 0,
+      "total": 6,
+      "average_seconds": 8.610333333333333,
+      "condition": "high",
+      "profile": "Orta",
+      "seed": 419,
+      "skill": 3,
+      "valid": true,
+      "suitable": 0
+    },
+    {
+      "status": "completed",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.601,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.572,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 6.758,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 7.316,
+          "target": 10
+        },
+        {
+          "number": 5,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.088,
+          "target": 10
+        },
+        {
+          "number": 6,
+          "level": 3,
+          "kind": "code",
+          "outcome": "wrong",
+          "correct": false,
+          "seconds": 6.691,
+          "target": 10
+        }
+      ],
+      "decisions": [
+        {
+          "status": "applied",
+          "before": 3,
+          "after": 3,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "flow",
+          "probabilities": {
+            "bored": 0.027,
+            "flow": 0.9709,
+            "overwhelmed": 0.0001,
+            "other": 0.0021
+          },
+          "latency_ms": 1737.849199998891,
+          "task": 2
+        },
+        {
+          "status": "applied",
+          "before": 3,
+          "after": 3,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "flow",
+          "probabilities": {
+            "bored": 0.0113,
+            "flow": 0.9858,
+            "overwhelmed": 0.0001,
+            "other": 0.0028
+          },
+          "latency_ms": 1635.646100003214,
+          "task": 4
+        }
+      ],
+      "lives": 2,
+      "xp": 500,
+      "total": 6,
+      "average_seconds": 6.337666666666666,
+      "condition": "adaptive",
+      "profile": "Orta",
+      "seed": 419,
+      "skill": 3,
+      "valid": true,
+      "suitable": 6
+    },
+    {
+      "status": "completed",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.864,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.326,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.015,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.676,
+          "target": 10
+        },
+        {
+          "number": 5,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.958,
+          "target": 10
+        },
+        {
+          "number": 6,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.073,
+          "target": 10
+        }
+      ],
+      "decisions": [],
+      "lives": 3,
+      "xp": 600,
+      "total": 6,
+      "average_seconds": 4.318666666666666,
+      "condition": "medium",
+      "profile": "İleri A",
+      "seed": 523,
+      "skill": 4,
+      "valid": true,
+      "suitable": 0
+    },
+    {
+      "status": "failed",
+      "initial_level": 5,
+      "level": 5,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 4.842,
+          "target": 6
+        },
+        {
+          "number": 2,
+          "level": 5,
+          "kind": "code",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 7.304,
+          "target": 6
+        },
+        {
+          "number": 3,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 6.993,
+          "target": 6
+        },
+        {
+          "number": 4,
+          "level": 5,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.654,
+          "target": 6
+        },
+        {
+          "number": 5,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.936,
+          "target": 6
+        },
+        {
+          "number": 6,
+          "level": 5,
+          "kind": "code",
+          "outcome": "late",
+          "correct": true,
+          "seconds": 7.051,
+          "target": 6
+        }
+      ],
+      "decisions": [],
+      "lives": 0,
+      "xp": 300,
+      "total": 6,
+      "average_seconds": 6.296666666666667,
+      "condition": "high",
+      "profile": "İleri A",
+      "seed": 523,
+      "skill": 4,
+      "valid": true,
+      "suitable": 6
+    },
+    {
+      "status": "completed",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.864,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.326,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.015,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.676,
+          "target": 10
+        },
+        {
+          "number": 5,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.958,
+          "target": 10
+        },
+        {
+          "number": 6,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.073,
+          "target": 10
+        }
+      ],
+      "decisions": [
+        {
+          "status": "applied",
+          "before": 3,
+          "after": 3,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "flow",
+          "probabilities": {
+            "bored": 0.0098,
+            "flow": 0.989,
+            "overwhelmed": 0.0001,
+            "other": 0.0012
+          },
+          "latency_ms": 1804.9592999959714,
+          "task": 2
+        },
+        {
+          "status": "applied",
+          "before": 3,
+          "after": 3,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "flow",
+          "probabilities": {
+            "bored": 0.0174,
+            "flow": 0.9783,
+            "overwhelmed": 0.0001,
+            "other": 0.0041
+          },
+          "latency_ms": 1669.5341000013286,
+          "task": 4
+        }
+      ],
+      "lives": 3,
+      "xp": 600,
+      "total": 6,
+      "average_seconds": 4.318666666666666,
+      "condition": "adaptive",
+      "profile": "İleri A",
+      "seed": 523,
+      "skill": 4,
+      "valid": true,
+      "suitable": 0
+    },
+    {
+      "status": "abandoned",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.074,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.142,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.559,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.447,
+          "target": 10
+        }
+      ],
+      "decisions": [],
+      "lives": 3,
+      "xp": 400,
+      "total": 6,
+      "average_seconds": 2.5555,
+      "condition": "medium",
+      "profile": "İleri B",
+      "seed": 631,
+      "skill": 5,
+      "valid": true,
+      "suitable": 0
+    },
+    {
+      "status": "completed",
+      "initial_level": 5,
+      "level": 5,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.822,
+          "target": 6
+        },
+        {
+          "number": 2,
+          "level": 5,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 4.89,
+          "target": 6
+        },
+        {
+          "number": 3,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 4.307,
+          "target": 6
+        },
+        {
+          "number": 4,
+          "level": 5,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 4.195,
+          "target": 6
+        },
+        {
+          "number": 5,
+          "level": 5,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 5.017,
+          "target": 6
+        },
+        {
+          "number": 6,
+          "level": 5,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.934,
+          "target": 6
+        }
+      ],
+      "decisions": [],
+      "lives": 3,
+      "xp": 600,
+      "total": 6,
+      "average_seconds": 4.360833333333333,
+      "condition": "high",
+      "profile": "İleri B",
+      "seed": 631,
+      "skill": 5,
+      "valid": true,
+      "suitable": 6
+    },
+    {
+      "status": "abandoned",
+      "initial_level": 3,
+      "level": 3,
+      "attempts": [
+        {
+          "number": 1,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.074,
+          "target": 10
+        },
+        {
+          "number": 2,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 3.142,
+          "target": 10
+        },
+        {
+          "number": 3,
+          "level": 3,
+          "kind": "pattern",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.559,
+          "target": 10
+        },
+        {
+          "number": 4,
+          "level": 3,
+          "kind": "code",
+          "outcome": "correct",
+          "correct": true,
+          "seconds": 2.447,
+          "target": 10
+        }
+      ],
+      "decisions": [
+        {
+          "status": "applied",
+          "before": 3,
+          "after": 3,
+          "model": "antdigital/lingdt-decision-fast-1.0-20261126",
+          "choice": "flow",
+          "probabilities": {
+            "bored": 0.0318,
+            "flow": 0.9657,
+            "overwhelmed": 0.0001,
+            "other": 0.0025
+          },
+          "latency_ms": 1612.0168999987072,
+          "task": 2
+        }
+      ],
+      "lives": 3,
+      "xp": 400,
+      "total": 6,
+      "average_seconds": 2.5555,
+      "condition": "adaptive",
+      "profile": "İleri B",
+      "seed": 631,
+      "skill": 5,
+      "valid": true,
+      "suitable": 0
+    }
+  ]
+}
