@@ -1,0 +1,37 @@
+[
+  {
+    "level": 1,
+    "title": "Recruit",
+    "pattern_length": 3,
+    "code_length": 3,
+    "seconds": 15
+  },
+  {
+    "level": 2,
+    "title": "Analyst",
+    "pattern_length": 4,
+    "code_length": 4,
+    "seconds": 12
+  },
+  {
+    "level": 3,
+    "title": "Defender",
+    "pattern_length": 5,
+    "code_length": 5,
+    "seconds": 10
+  },
+  {
+    "level": 4,
+    "title": "Specialist",
+    "pattern_length": 6,
+    "code_length": 6,
+    "seconds": 8
+  },
+  {
+    "level": 5,
+    "title": "Elite",
+    "pattern_length": 7,
+    "code_length": 8,
+    "seconds": 6
+  }
+]

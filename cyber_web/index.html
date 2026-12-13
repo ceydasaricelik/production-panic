@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10181c">
+  <title>Cyber Panic — Adaptive Cybersecurity Challenge</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="wordmark" href="/" aria-label="Cyber Panic ana sayfa"><span class="mark" aria-hidden="true"></span> CYBER<span>PANIC</span></a>
+      <button type="button" class="quiet" id="presentation" aria-pressed="false">Sunum modu</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="lobby">
+      <div class="hero">
+        <div class="intro">
+          <p class="kicker">YZM379 / VAKA 20</p>
+          <h1>Cyber<br><em>Panic</em></h1>
+          <p class="tagline">The game that adapts to you.</p>
+          <p class="intro-copy">Altı görevlik bir operasyon. Örüntüleri çöz, erişim kodlarını hatırla ve zorluğun performansına nasıl tepki verdiğini gör.</p>
+          <div class="actions"><button type="button" class="primary" data-mode="adaptive">Adaptif operasyonu başlat <span aria-hidden="true">↗</span></button><a href="#experiment">Deneyi gör ↓</a></div>
+        </div>
+        <div class="hero-board" aria-hidden="true">
+          <div class="board-head"><span>OYUN ZORLUĞU</span><span class="signal">●</span></div>
+          <div class="radar"><div class="scope"><span></span><span></span><span></span><span></span></div><span class="core">3</span></div>
+          <div class="board-foot"><span>1 / RECRUIT</span><span>5 / ELITE</span></div>
+        </div>
+      </div>
+      <div class="mode-row">
+        <button type="button" class="mode" data-mode="medium"><strong>Sabit orta</strong><span>Seviye 3 · karşılaştırma turu</span><span class="mode-arrow" aria-hidden="true">↗</span></button>
+        <button type="button" class="mode" data-mode="high"><strong>Sabit zor</strong><span>Seviye 5 · karşılaştırma turu</span><span class="mode-arrow" aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+
+    <section id="operation" hidden aria-labelledby="operation-title">
+      <div class="section-head">
+        <div><p class="kicker">CANLI OYUN</p><h2 id="operation-title" tabindex="-1">Operasyon</h2></div>
+        <button type="button" id="quit" class="quiet">Operasyondan çık</button>
+      </div>
+      <div id="stats" class="stats"></div>
+      <progress id="operation-progress" value="0" max="6" aria-label="Tamamlanan görev sayısı"></progress>
+      <div id="mission-grid" class="mission-grid">
+        <section class="card mission" id="mission">
+          <div class="mission-head"><p id="task-label" class="kicker"></p><span id="timer" class="timer"></span></div>
+          <h3 id="task-title" tabindex="-1"></h3>
+          <p id="hint"></p>
+          <div id="prompt" class="prompt"></div>
+          <form id="answer-form">
+            <label for="answer">Cevabın</label>
+            <div class="input-row"><input id="answer" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="primary" type="submit">Gönder</button></div>
+          </form>
+          <p id="feedback" class="feedback" role="status" hidden></p>
+        </section>
+        <aside id="analysis-panel" class="card analysis" aria-labelledby="analysis-title">
+          <p class="kicker">TRIZ #15 + #23</p><h3 id="analysis-title">System 1</h3>
+          <div id="analysis"><p>İlk değerlendirme ikinci görevden sonra gelir.</p></div>
+        </aside>
+        <div id="report" class="card report" hidden>
+          <p class="kicker">OPERASYON KARNESİ</p>
+          <h3 id="report-title" tabindex="-1"></h3>
+          <div id="report-stats" class="stats"></div>
+          <p id="report-history"></p>
+          <ul id="report-decisions" class="report-decisions" hidden></ul>
+          <button type="button" id="restart" class="primary">Yeni operasyon ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="experiment" aria-labelledby="experiment-title">
+      <div class="section-head">
+        <div><p class="kicker">ÖNCESİ / SONRASI</p><h2 id="experiment-title">Denge deneyi</h2></div>
+        <p id="experiment-date"></p>
+      </div>
+      <div id="experiment-cards" class="experiment-grid"></div>
+    </section>
+  </main>
+</body>
+</html>

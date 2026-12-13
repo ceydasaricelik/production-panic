@@ -1,0 +1,16 @@
+condition,profile,seed,skill,status,valid,attempted,suitable,challenge_pct,planned_challenge_pct,voluntary_dropout,decision_calls,average_decision_ms,level_history
+medium,Başlangıç A,211,1,failed,true,3,0,0.0,0.0,false,0,,3-3-3
+high,Başlangıç A,211,1,failed,true,3,0,0.0,0.0,false,0,,5-5-5
+adaptive,Başlangıç A,211,1,failed,true,3,1,33.33333333333333,16.666666666666664,false,1,3346.36390000378,3-3-2
+medium,Başlangıç B,307,2,completed,true,6,6,100.0,100.0,false,0,,3-3-3-3-3-3
+high,Başlangıç B,307,2,failed,true,3,0,0.0,0.0,false,0,,5-5-5
+adaptive,Başlangıç B,307,2,completed,true,6,6,100.0,100.0,false,2,1664.805799999158,3-3-3-3-3-3
+medium,Orta,419,3,completed,true,6,6,100.0,100.0,false,0,,3-3-3-3-3-3
+high,Orta,419,3,failed,true,3,0,0.0,0.0,false,0,,5-5-5
+adaptive,Orta,419,3,completed,true,6,6,100.0,100.0,false,2,1686.7476500010525,3-3-3-3-3-3
+medium,İleri A,523,4,completed,true,6,0,0.0,0.0,false,0,,3-3-3-3-3-3
+high,İleri A,523,4,failed,true,6,6,100.0,100.0,false,0,,5-5-5-5-5-5
+adaptive,İleri A,523,4,completed,true,6,0,0.0,0.0,false,2,1737.24669999865,3-3-3-3-3-3
+medium,İleri B,631,5,abandoned,true,4,0,0.0,0.0,true,0,,3-3-3-3
+high,İleri B,631,5,completed,true,6,6,100.0,100.0,false,0,,5-5-5-5-5-5
+adaptive,İleri B,631,5,abandoned,true,4,0,0.0,0.0,true,1,1612.0168999987072,3-3-3-3

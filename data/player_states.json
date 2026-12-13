@@ -1,0 +1,6 @@
+{
+  "bored": "Sıkıldı. Görevler fazla kolay. Tekrarlanan ve hedefin çok altında sürede verilen doğru cevaplar düşük zorlanmaya işaret eder.",
+  "flow": "Akışta. Görevler zamanında ve doğru tamamlanıyor. Süre ve hata oranı yönetilebilir bir meydan okumaya işaret eder.",
+  "overwhelmed": "Bunaldı. Tekrarlanan hatalar, hedef süreyi aşma veya son canlara düşme aşırı zorlanmaya işaret eder.",
+  "other": "Hiçbiri. Telemetri yetersiz veya çelişkili. Güvenilir bir durum çıkarılamıyor."
+}

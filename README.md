@@ -1,4 +1,129 @@
-# Production Panic
+# Cyber Panic — Adaptive Cybersecurity Challenge
+
+**YZM379 · Vaka 20 · Halide Ceyda Sarıçelik**
+
+## Vaka kartı
+
+- **Problem ve oyuncular.** Sabit zorluk yeni başlayanları bunaltabilir, deneyimli oyuncuları yeterince zorlamayabilir.
+- **İyileşen parametre.** Dengeli meydan okuma (%), denenen görevlerin oyuncu yeteneğine göre ulaşılabilir bir zorluk bandında kalma oranı.
+- **Bozulan parametre.** Simüle oyuncu kaybı (%), operasyonu gönüllü bırakan oyuncuların oranı. Canı biten oyuncular ayrıca sayılır.
+- **TRIZ #15 Dinamiklik.** Bir karar en fazla bir seviye değiştirir. Yeni seviye sonraki görevin örüntü uzunluğunu, erişim kodunu ve hedef süresini belirler.
+- **TRIZ #23 Geri besleme.** İkinci ve dördüncü görevlerde son oyun davranışı System 1 kararına girer. Sonraki telemetri değişen parametrelerle oluşur.
+- **Decision karar noktası.** Görev performansı ve mevcut zorluk oyuncunun davranışını nasıl açıklıyor? **Sıkıldı / Akışta / Bunaldı / Hiçbiri**.
+
+## Öncesi ve sonrası
+
+13 Aralık 2026 saat 16.38 TSİ. Her koşulda beş eşleştirilmiş sentetik oyuncu. Adaptif koşulda sekiz gerçek LingDT Decision isteği.
+
+| Ölçüm | Önce · Sabit 3 | Ek · Sabit 5 | Sonra · Adaptif |
+|---|---:|---:|---:|
+| Dengeli meydan okuma · denenen görevler | %48,0 (12/25) | %57,1 (12/21) | %52,0 (13/25) |
+| Dengeli meydan okuma · planlanan görevler | %40,0 (12/30) | %40,0 (12/30) | %43,3 (13/30) |
+| Gönüllü oyuncu kaybı | %20 (1/5) | %0 (0/5) | %20 (1/5) |
+| Tamamlama | %60 (3/5) | %20 (1/5) | %60 (3/5) |
+| Canı biten oyuncu | 1 | 4 | 1 |
+| Ortalama canlı API karar süresi | — | — | 1.892,0 ms |
+
+Adaptif koşulda dengeli meydan okuma sabit orta seviyeye göre 4 yüzde puan yükseldi. Gönüllü ayrılma aynı kaldı. Sabit zor koşulda dört oyuncu canlarını tüketti. Denenen görev paydası küçüldüğünde %57,1 olan oran, planlanan görevler üzerinden %40,0 oldu.
+
+## Çalıştırma
+
+Ruby 3.4 ve ücretsiz OpenRouter anahtarıyla proje klasöründe çalıştır.
+
+```sh
+ruby uygulama.rb
+ruby simulate.rb
+```
+
+PowerShell’de daha önce Windows kullanıcı ortamına kaydedilmiş anahtarı bu terminale aktarabilirsin.
+
+```powershell
+$env:OPENROUTER_API_KEY = [Environment]::GetEnvironmentVariable('OPENROUTER_API_KEY', 'User')
+ruby -v
+ruby uygulama.rb
+```
+
+`ruby -v` farklı bir sürüm gösterirse Ruby 3.4 kurulumundaki `ruby.exe` dosyasını doğrudan çalıştır. Canlı derste `1` ile adaptifi seç. Gösterim için ilk iki göreve yanlış cevap verip modelin üçüncü görev parametrelerini nasıl değiştirdiğini göster. `3`, kayıtlı deney sonuçlarını API çağrısı olmadan açar. `/q` ile operasyondan ayrılabilirsin.
+
+### Sunum arayüzü
+
+```sh
+gem install webrick --no-document
+ruby cyber_web.rb
+```
+
+[http://localhost:4568](http://localhost:4568) adresini aç. **Sunum modu** görev metnini ve gösterge değerlerini büyütür. Tarayıcıdaki görevler, terminalle aynı Ruby oyun motorunu kullanır. Canlı model gecikmesi **System 1** panelinde, 13 Aralık tarihli kayıtlı deney ise **Denge deneyi** bölümünde görünür. Karar API anahtarı Ruby sunucusunda kalır.
+
+## Yapamadıklarım
+
+Gerçek oyuncularla kullanıcı araştırması yapılmadı. Meydan okuma ve gönüllü ayrılma sentetik göstergelerdir. Beş eşleştirilmiş koşu, istatistiksel anlamlılık veya gerçek oyuncu tutundurma iddiasına temel oluşturmaz. Model etiketleri gözlenen oyun davranışının operasyonel özetleridir. %70 güven eşiği uygulama tercihidir ve etiketler psikolojik olarak kalibre edilmedi. Ağ gecikmesi canlı oyunun akışını etkileyebilir. Terminal ekran temizliği desteklenmediğinde kod geçmişte görülebilir.
+
+## Oyun ve uygulanan TRIZ
+
+Üç canla altı görevi tamamlamaya çalış. Tek numaralı görevler sentetik örüntü, çift numaralı görevler kısa süre gösterilen kurgusal erişim kodudur. Doğru ve zamanında yanıt 100 XP getirir. Yanlış ya da geç yanıt bir can götürür. Kod ezberleme süresi cevap süresine katılmaz.
+
+| Seviye | Unvan | Örüntü | Kod | Hedef |
+|---|---|---:|---:|---:|
+| 1 | Recruit | 3 | 3 | 15 s |
+| 2 | Analyst | 4 | 4 | 12 s |
+| 3 | Defender | 5 | 5 | 10 s |
+| 4 | Specialist | 6 | 6 | 8 s |
+| 5 | Elite | 7 | 8 | 6 s |
+
+[Görev üretimi](lib/adaptive/challenges.rb) zorluk matrisini uygular. [Oyun motoru](lib/adaptive/game.rb) son iki görevin doğruluğunu, sürelerini, hedefe göre normalize sürelerini, serileri, kalan canı, görev sayısını ve varsa son değişikliği modele iletir. [Karar denetleyicisi](lib/adaptive/difficulty_controller.rb) geçerli dağılımda `bored` için bir seviye artırır, `overwhelmed` için bir seviye azaltır, `flow` için korur. `other`, düşük güven veya API hatasında mevcut seviye korunur. Kullanılan ücretsiz rota `antdigital/lingdt-decision-fast-1.0:free`, gözlenen model kimliği `antdigital/lingdt-decision-fast-1.0-20261126`. Süre uçtan uca ölçülen API gecikmesidir. [Model ve fiyatlandırma](https://openrouter.ai/antdigital/lingdt-decision-fast-1.0:free)
+
+## Deney ayrıntısı
+
+[Simülatör](lib/adaptive/simulator.rb), her profil ve görev için eşleştirilmiş iki rastgele değer kullanır. Yetenek ve zorluk 1–5 ölçeğindedir. Uygun görev, `zorluk − yetenek` farkı 0 veya 1 olan görevdir. Başarı olasılığı `0,92 − 0,17 × max(fark, 0)` ve sınırları 0,18–0,98. Süreyi profil hızı, aynı seed’li süre girdisi, zorluk farkı ve görev türü belirler. Çok kolay görevlerde sabır yükü 0,86, çok zor görevdeki kayıpta 1,22, diğer kayıplarda 0,75 artar. Başarılı görev 0,45 azaltır. Profil eşiği aşıldığında oyuncu gönüllü ayrılır. Bu davranış kuralları üç koşulda da aynıdır. Model yalnızca gözlenebilir telemetriyi alır.
+
+| Profil · seed | Sabit orta meydan okuma / kayıp | Sabit zor meydan okuma / kayıp | Adaptif meydan okuma / kayıp |
+|---|---:|---:|---:|
+| Başlangıç A · 211 | %0 / %0 | %0 / %0 | %33,3 / %0 |
+| Başlangıç B · 307 | %100 / %0 | %0 / %0 | %100 / %0 |
+| Orta · 419 | %100 / %0 | %0 / %0 | %100 / %0 |
+| İleri A · 523 | %0 / %0 | %100 / %0 | %0 / %0 |
+| İleri B · 631 | %0 / %100 | %100 / %0 | %0 / %100 |
+| Koşu oranlarının ortalaması | %40 / %20 | %40 / %0 | %46,7 / %20 |
+
+İlk tablodaki meydan okuma oranları tüm görevleri ortak paydada toplar. Bu tablodaki ortalamada her koşu eşit ağırlıktadır. Başlangıç A’nın adaptif oyununda üçüncü görev 3’ten 2’ye düştü ve uygun banda girdi. Beş adaptif koşunun biri gönüllü ayrılma, biri can tükenmesi, üçü tamamlama ile sonlandı. Deney kaydında bir **Hiçbiri** sonucu ve sıfır API hatası bulunuyor. [Koşular (CSV)](results/runs.csv) · [Kararlar, görevler ve özet (JSON)](results/summary.json)
+
+### Gerçek terminal çıktısı
+
+İki bilinçli yanlış girdinin kullanıldığı 13 Aralık canlı terminal denemesinden.
+
+```text
+SYSTEM 1 / DIFFICULTY ANALYSIS
+Sıkıldı: 0.05%
+Akışta: 0.02%
+Bunaldı: 96.62%
+Hiçbiri: 3.31%
+API karar süresi: 2050.0 ms
+Model kararı: Bunaldı
+TRIZ #15 Dinamiklik + #23 Geri besleme
+Seviye 3 [örüntü 5, kod 5, 10 s] → 2 [örüntü 4, kod 4, 12 s]
+
+THREAT PATTERN 3/6
+Zorluk 2/5 · Analyst | Can 1/3 | XP 0
+Hedef: 12 s | Çıkmak için /q
+Harfler +1, rakamlar +1 ilerler. Z → A ve 9 → 0.
+F1  G2  H3  I4  ?
+```
+
+### Testler ve TRIZ kaynakları
+
+```sh
+ruby -Itest -e "Dir.glob('test/**/*_test.rb').sort.each { |f| require_relative f }"
+```
+
+Ruby 3.4.13 doğrulaması 39 test, 587 assertion, 0 failure ve 0 error. Mevcut Production Panic testleri bu çalıştırmaya dahildir.
+
+- Dr. Nurettin Şenyer. YZM379 Ödev Uzatması ve Ruby Cookbook, 7 Aralık 2026. Vaka ve değerlendirme ölçütleri.
+- K. Rea. *TRIZ and Software — 40 Principle Analogies*, 2001. [Eylül bölümü](https://metodolog.ru/triz-journal/archives/2001/09/e/index.htm), [Kasım bölümü](https://metodolog.ru/triz-journal/archives/2001/11/e/index.htm)
+- D. Mann. *TRIZ For Software?*, 2004. [The TRIZ Journal arşivi](https://www.metodolog.ru/triz-journal/archives/2004/10/04.pdf)
+
+---
+
+# Önceki ödev · Production Panic
 
 **TRIZ-Based Engineering Decision Game**
 
