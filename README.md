@@ -28,6 +28,8 @@ Adaptif koşulda dengeli meydan okuma sabit orta seviyeye göre 4 yüzde puan y�
 
 ## Çalıştırma
 
+**Terminal demosu:** `ruby uygulama.rb` terminalde açılır ve seçimleri klavyeden alır. **Tarayıcı sunumu:** `ruby cyber_web.rb` yerel sunucuyu başlatır. Ardından [http://localhost:4568](http://localhost:4568) adresini tarayıcıda aç.
+
 Ruby 3.4 ve ücretsiz OpenRouter anahtarıyla proje klasöründe çalıştır.
 
 ```sh
@@ -45,7 +47,11 @@ ruby uygulama.rb
 
 `ruby -v` farklı bir sürüm gösterirse Ruby 3.4 kurulumundaki `ruby.exe` dosyasını doğrudan çalıştır. Canlı derste `1` ile adaptifi seç. Gösterim için ilk iki göreve yanlış cevap verip modelin üçüncü görev parametrelerini nasıl değiştirdiğini göster. `3`, kayıtlı deney sonuçlarını API çağrısı olmadan açar. `/q` ile operasyondan ayrılabilirsin.
 
-### Sunum arayüzü
+## Yapamadıklarım
+
+Gerçek oyuncularla kullanıcı araştırması yapılmadı. Meydan okuma ve gönüllü ayrılma sentetik göstergelerdir. Beş eşleştirilmiş koşu, istatistiksel anlamlılık veya gerçek oyuncu tutundurma iddiasına temel oluşturmaz. Model etiketleri gözlenen oyun davranışının operasyonel özetleridir. %70 güven eşiği uygulama tercihidir ve etiketler psikolojik olarak kalibre edilmedi. Ağ gecikmesi canlı oyunun akışını etkileyebilir. Terminal ekran temizliği desteklenmediğinde kod geçmişte görülebilir.
+
+## Sunum arayüzü
 
 ```sh
 gem install webrick --no-document
@@ -53,10 +59,6 @@ ruby cyber_web.rb
 ```
 
 [http://localhost:4568](http://localhost:4568) adresini aç. **Sunum modu** görev metnini ve gösterge değerlerini büyütür. Tarayıcıdaki görevler, terminalle aynı Ruby oyun motorunu kullanır. Canlı model gecikmesi **System 1** panelinde, 13 Aralık tarihli kayıtlı deney ise **Denge deneyi** bölümünde görünür. Karar API anahtarı Ruby sunucusunda kalır.
-
-## Yapamadıklarım
-
-Gerçek oyuncularla kullanıcı araştırması yapılmadı. Meydan okuma ve gönüllü ayrılma sentetik göstergelerdir. Beş eşleştirilmiş koşu, istatistiksel anlamlılık veya gerçek oyuncu tutundurma iddiasına temel oluşturmaz. Model etiketleri gözlenen oyun davranışının operasyonel özetleridir. %70 güven eşiği uygulama tercihidir ve etiketler psikolojik olarak kalibre edilmedi. Ağ gecikmesi canlı oyunun akışını etkileyebilir. Terminal ekran temizliği desteklenmediğinde kod geçmişte görülebilir.
 
 ## Oyun ve uygulanan TRIZ
 
